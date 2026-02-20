@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scam Hotline - Recovery Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Using lucide-react CDN for icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-navy { background-color: #1a2433; }
+        .text-navy { color: #1a2433; }
+        .border-navy { border-color: #1a2433; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/javascript">
+        const { useState } = React;
+
+        const App = () => {
+            const [step, setStep] = useState(1);
+            const [formData, setFormData] = useState({ who: '', timeframe: '', email: '' });
+            const [submitted, setSubmitted] = useState(false);
+
+            const handleNext = (field, value) => {
+                setFormData(prev => ({ ...prev, [field]: value }));
+                setStep(step + 1);
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setSubmitted(true);
+                window.scrollTo(0, 0);
+            };
+
+            const Logo = () => {
+                return React.createElement('div', { className: 'flex items-center gap-3' },
+                    React.createElement('svg', { viewBox: '0 0 100 100', className: 'w-10 h-10 shadow-sm' },
+                        React.createElement('path', { 
+                            d: 'M50 5 L90 25 V60 C90 80 50 95 50 95 C50 95 10 80 10 60 V25 L50 5Z', 
+                            fill: '#74b9e0', 
+                            stroke: '#1a2433', 
+                            strokeWidth: '2' 
+                        }),
+                        React.createElement('path', { d: 'M40 75 L60 75 L55 30 L45 30 Z', fill: 'white' }),
+                        React.createElement('rect', { x: '42', y: '40', width: '16', height: '4', fill: '#1a2433' }),
+                        React.createElement('rect', { x: '43', y: '55', width: '14', height: '4', fill: '#1a2433' }),
+                        React.createElement('circle', { cx: '50', cy: '25', r: '5', fill: 'white' }),
+                        React.createElement('path', { d: 'M50 25 L85 15 L85 35 Z', fill: 'white', fillOpacity: '0.6' })
+                    ),
+                    React.createElement('div', { className: 'flex flex-col leading-none' },
+                        React.createElement('span', { className: 'text-[#1a2433] font-black text-xl tracking-tighter uppercase' }, 'The Scam'),
+                        React.createElement('span', { className: 'text-sky-600 font-black text-xl tracking-tighter uppercase' }, 'Hotline')
+                    )
+                );
+            };
+
+            return React.createElement('div', { className: 'min-h-screen flex flex-col' },
+                // Emergency Header
+                !submitted && React.createElement('div', { className: 'bg-navy text-white py-3 px-4 text-center text-xs md:text-sm font-bold border-b-4 border-sky-400' },
+                    'URGENT: THE NEXT 24-48 HOURS ARE CRITICAL FOR YOUR SECURITY'
+                ),
+
+                // Navigation
+                React.createElement('nav', { className: 'max-w-7xl mx-auto w-full px-6 py-8 flex justify-between items-center' },
+                    React.createElement(Logo),
+                    !submitted && React.createElement('div', { className: 'hidden md:flex gap-8 text-[10px] font-black text-slate-400 uppercase tracking-widest' },
+                        React.createElement('span', null, 'Secure'),
+                        React.createElement('span', null, 'Report'),
+                        React.createElement('span', null, 'Recover')
+                    )
+                ),
+
+                React.createElement('main', { className: 'flex-grow max-w-7xl mx-auto px-6 pb-24' },
+                    !submitted ? (
+                        // Landing Page Content
+                        React.createElement('div', { className: 'grid lg:grid-cols-2 gap-16 items-center pt-8' },
+                            React.createElement('div', null,
+                                React.createElement('h1', { className: 'text-5xl lg:text-7xl font-black leading-tight mb-8 text-navy' },
+                                    'If You Just Sent Money and ',
+                                    React.createElement('span', { className: 'text-sky-500 italic' }, 'Something Feels Off'),
+                                    '—Read This Now.'
+                                ),
+                                React.createElement('p', { className: 'text-xl text-slate-600 mb-10 leading-relaxed' }, 'You aren\'t stupid. You\'re the target of a professional criminal organization. Use our 10-Minute Lockdown to protect what\'s left.')
+                            ),
+                            React.createElement('div', { className: 'bg-white rounded-[2rem] shadow-2xl border border-slate-100 p-8 md:p-12' },
+                                step === 1 && React.createElement('div', null,
+                                    React.createElement('h2', { className: 'text-3xl font-black mb-3 text-navy' }, 'Who are we securing?'),
+                                    React.createElement('p', { className: 'text-slate-500 mb-8' }, 'We provide specific guidance for victims and family members.'),
+                                    React.createElement('button', { onClick: () => handleNext('who', 'self'), className: 'w-full text-left p-6 rounded-2xl border-2 mb-4 hover:border-sky-400 transition-all font-bold group flex justify-between items-center' }, 'I was personally targeted', React.createElement('span', { className: 'text-slate-300 group-hover:text-sky-500' }, '→')),
+                                    React.createElement('button', { onClick: () => handleNext('who', 'loved-one'), className: 'w-full text-left p-6 rounded-2xl border-2 hover:border-sky-400 transition-all font-bold group flex justify-between items-center' }, 'I\'m helping a family member', React.createElement('span', { className: 'text-slate-300 group-hover:text-sky-500' }, '→'))
+                                ),
+                                step === 2 && React.createElement('div', null,
+                                    React.createElement('h2', { className: 'text-3xl font-black mb-3 text-navy' }, 'When did it happen?'),
+                                    React.createElement('p', { className: 'text-slate-500 mb-8' }, 'Timeline determines the likelihood of a successful bank reversal.'),
+                                    React.createElement('button', { onClick: () => handleNext('timeframe', '48h'), className: 'w-full text-left p-6 rounded-2xl border-2 mb-4 hover:border-sky-400 transition-all font-bold group flex justify-between items-center' }, 'Within the last 48 hours', React.createElement('span', { className: 'text-slate-300 group-hover:text-sky-500' }, '→')),
+                                    React.createElement('button', { onClick: () => handleNext('timeframe', 'old'), className: 'w-full text-left p-6 rounded-2xl border-2 hover:border-sky-400 transition-all font-bold group flex justify-between items-center' }, 'Over 48 hours ago', React.createElement('span', { className: 'text-slate-300 group-hover:text-sky-500' }, '→'))
+                                ),
+                                step === 3 && React.createElement('div', null,
+                                    React.createElement('h2', { className: 'text-3xl font-black mb-3 text-navy' }, 'Download Protocol'),
+                                    React.createElement('p', { className: 'text-slate-500 mb-8' }, 'Where should we send your emergency guide and reporting scripts?'),
+                                    React.createElement('form', { onSubmit: handleSubmit, className: 'space-y-4' },
+                                        React.createElement('input', { type: 'email', required: true, placeholder: 'Enter your email address', className: 'w-full p-5 rounded-2xl border-2 outline-none focus:border-sky-400 font-bold text-lg', onChange: (e) => setFormData({...formData, email: e.target.value}) }),
+                                        React.createElement('button', { type: 'submit', className: 'w-full py-5 bg-navy text-white rounded-2xl font-black text-xl uppercase shadow-xl hover:bg-slate-800 transition-all' }, 'Secure My Accounts Now')
+                                    )
+                                )
+                            )
+                        )
+                    ) : (
+                        // Upsell Page
+                        React.createElement('div', { className: 'max-w-4xl mx-auto pt-4' },
+                            React.createElement('div', { className: 'bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100' },
+                                React.createElement('div', { className: 'bg-sky-500 text-white p-8 text-center' },
+                                    React.createElement('h2', { className: 'text-2xl font-black uppercase tracking-tight' }, 'Free Guide Sent to ' + formData.email + '!')
+                                ),
+                                React.createElement('div', { className: 'p-8 md:p-16' },
+                                    React.createElement('h3', { className: 'text-3xl font-black mb-6 leading-tight text-navy' }, 
+                                        'The Lockdown stopped the bleeding. ',
+                                        React.createElement('span', { className: 'text-red-600' }, 'What you say next determines whether your case stays open or gets quietly closed.')
+                                    ),
+                                    React.createElement('p', { className: 'text-xl text-slate-600 mb-10' }, 
+                                        'Most fraud claims aren\'t denied because of what happened. They\'re denied because of how the victim described it — ',
+                                        React.createElement('strong', null, 'in the first 90 seconds of their bank call.')
+                                    ),
+                                    React.createElement('div', { className: 'bg-slate-50 border-l-4 border-sky-400 p-8 mb-12 rounded-r-2xl' },
+                                        React.createElement('h4', { className: 'font-black text-navy text-xl mb-6 uppercase tracking-tighter underline decoration-sky-400 decoration-4 underline-offset-8' }, 'The Two Things That Matter Most:'),
+                                        React.createElement('div', { className: 'mb-8' },
+                                            React.createElement('div', { className: 'flex items-center gap-2 mb-2 font-black text-red-600' }, '1. THE BANK CALL SCRIPTS'),
+                                            React.createElement('p', { className: 'text-slate-600' }, 'Banks label cases as "Authorized" or "Unauthorized" in real-time. That label—set by your words, not the facts—determines if your case gets investigated at all. We give you the exact language.')
+                                        ),
+                                        React.createElement('div', null,
+                                            React.createElement('div', { className: 'flex items-center gap-2 mb-2 font-black text-sky-600' }, '2. THE REGULATION E ARGUMENT'),
+                                            React.createElement('p', { className: 'text-slate-600' }, 'Federal law gives you rights the bank won\'t explain. We show you exactly how to invoke them, including what to say when they push back.')
+                                        )
+                                    ),
+                                    React.createElement('div', { className: 'text-center bg-navy text-white p-10 rounded-[2rem] shadow-2xl' },
+                                        React.createElement('div', { className: 'text-sm font-bold text-sky-400 uppercase tracking-widest mb-2' }, 'Instant Digital Access'),
+                                        React.createElement('div', { className: 'text-6xl font-black mb-8' }, '$9 ', React.createElement('span', { className: 'text-xl text-slate-500 line-through ml-2' }, '$47')),
+                                        // PLACEHOLDER LINK: Add your checkout URL in the href below
+                                        React.createElement('a', { href: '#', className: 'block w-full py-6 bg-sky-500 text-white rounded-2xl font-black text-2xl uppercase shadow-xl hover:bg-sky-400 transition-all' }, 'Get The Bank Scripts Now →'),
+                                        React.createElement('p', { className: 'text-[10px] text-slate-400 mt-4 uppercase font-bold tracking-[0.2em]' }, 'One time. No subscription.')
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Footer
+                React.createElement('footer', { className: 'bg-white border-t border-slate-100 py-16 mt-auto' },
+                    React.createElement('div', { className: 'max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12 items-center text-center' },
+                        React.createElement('div', { className: 'flex justify-center md:justify-start' }, React.createElement(Logo)),
+                        React.createElement('div', null, 
+                            React.createElement('p', { className: 'font-black text-[10px] text-slate-400 uppercase tracking-widest mb-4' }, 'Join Our Community'),
+                            React.createElement('div', { className: 'flex justify-center gap-6 text-xs font-bold uppercase tracking-tighter' },
+                                React.createElement('a', { href: 'https://www.instagram.com/thescamhotline/#', target: '_blank', className: 'hover:text-sky-500' }, 'Instagram'),
+                                React.createElement('a', { href: 'https://www.facebook.com/thescamhotline', target: '_blank', className: 'hover:text-sky-500' }, 'Facebook')
+                            )
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('p', { className: 'font-black text-[10px] text-slate-400 uppercase tracking-widest mb-4' }, 'Automated Hotline'),
+                            React.createElement('div', { className: 'font-black text-2xl text-navy' }, '321-NO-SCAMS')
+                        )
+                    ),
+                    React.createElement('div', { className: 'mt-12 text-center text-[10px] font-bold text-slate-300 uppercase tracking-widest' },
+                        '© ' + new Date().getFullYear() + ' The Scam Hotline • Learn • Protect • Recover'
+                    )
+                )
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
